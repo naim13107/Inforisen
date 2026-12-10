@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Baloo 2", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #050505;
+  --color-surface: #0d0d0e;
+  --color-surface-2: #141415;
+  --color-line: #262628;
+  --color-brand: #ff6a00;
+  --color-brand-soft: #ff8a2b;
+  --color-brand-deep: #c2410c;
+  --color-muted: #a1a1aa;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-spin-reverse: spin-reverse 60s linear infinite;
+  --animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
+  
+  /* Updated marquee to divide by 3 exactly for our 3x duplicated list */
+  --animate-marquee: marquee 40s linear infinite; 
+  
+  /* NEW: Progress bar animation */
+  --animate-progress: progress 40s ease-in-out infinite alternate;
+  
+  --animate-shine: shine 3s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes spin-reverse {
+    to { transform: rotate(-360deg); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.08); }
+  }
+  @keyframes marquee {
+    to { transform: translateX(calc(-100% / 3)); }
+  }
+  
+  /* NEW: Moves the progress bar knob back and forth */
+  @keyframes progress {
+    0% { left: 0%; width: 33%; }
+    100% { left: 66.6%; width: 33.4%; }
+  }
+  
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ink font-sans text-white antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: #000;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #070707; }
+  ::-webkit-scrollbar-thumb { background: #2b2b2e; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-brand); }
+}
+
+@layer components {
+  /* Dotted grid overlay used behind dark cards and sections */
+  .bg-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .bg-grid-lines {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  /* Warm radial section glow */
+  .glow-bottom {
+    background: radial-gradient(60% 55% at 50% 100%, rgba(255, 106, 0, 0.42), rgba(255, 106, 0, 0.08) 55%, transparent 75%);
+  }
+  .glow-top {
+    background: radial-gradient(60% 55% at 50% 0%, rgba(255, 106, 0, 0.35), rgba(255, 106, 0, 0.06) 55%, transparent 75%);
+  }
+  .text-gradient {
+    background: linear-gradient(180deg, #fff 30%, #ffb680 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-brand-gradient {
+    background: linear-gradient(90deg, #ffb066, #ff6a00, #ffb066);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: var(--animate-shine);
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-[1100px] px-5 sm:px-8 lg:px-6;
+  }
+  .section-y {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
